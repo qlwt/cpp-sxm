@@ -127,7 +127,7 @@ void node_tostr_raw(const Node *root, unsigned int space, std::string &res) {
     case ASTNode_Kind::Fn: {
         const auto lnode = static_cast<const NodeFn *>(root);
 
-        res += std::format("fn({}) \"{}\"\n", lnode->arg_list.size(), std::string_view { lnode->name.p_start, lnode->name.p_end });
+        res += std::format("fn({}) \"{}\" (\n", lnode->arg_list.size(), std::string_view { lnode->name.p_start, lnode->name.p_end });
 
         for (Node *arg : lnode->arg_list) {
             node_tostr_raw(arg, space + 1, res);
