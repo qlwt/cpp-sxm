@@ -21,29 +21,21 @@ add_executable(main
     src/cmd/eval_compile.cpp
 )
 
-target_compile_options(main
-    PRIVATE
-        $<$<CONFIG:Debug>:-g>
-        $<$<CONFIG:Debug>:-O1>
-        $<$<CONFIG:Debug>:-Wall>
-        $<$<CONFIG:Debug>:-Wextra>
-        $<$<CONFIG:Debug>:-fsanitize=address,undefined>
+add_compile_options(
+    $<$<CONFIG:Debug>:-g>
+    $<$<CONFIG:Debug>:-O1>
+    $<$<CONFIG:Debug>:-Wall>
+    $<$<CONFIG:Debug>:-Wextra>
+    $<$<CONFIG:Debug>:-fsanitize=address,undefined>
+
+    $<$<CONFIG:Release>:-flto=auto>
+    $<$<CONFIG:Release>:-O3>
 )
 
-target_link_options(main
-    PRIVATE
-        $<$<CONFIG:Debug>:-fsanitize=address,undefined>
-)
+add_link_options(
+    $<$<CONFIG:Debug>:-fsanitize=address,undefined>
 
-target_compile_options(main
-    PRIVATE
-        $<$<CONFIG:Release>:-flto=auto>
-        $<$<CONFIG:Release>:-O3>
-)
-
-target_link_options(main
-    PRIVATE
-        $<$<CONFIG:Release>:-flto=auto>
+    $<$<CONFIG:Release>:-flto=auto>
 )
 
 add_subdirectory(vendor/sxm)
