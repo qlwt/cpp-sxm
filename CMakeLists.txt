@@ -21,6 +21,8 @@ add_executable(main
     src/cmd/eval_compile.cpp
 )
 
+add_subdirectory(vendor/sxm)
+
 add_compile_options(
     $<$<CONFIG:Debug>:-g>
     $<$<CONFIG:Debug>:-O1>
@@ -37,8 +39,6 @@ add_link_options(
 
     $<$<CONFIG:Release>:-flto=auto>
 )
-
-add_subdirectory(vendor/sxm)
 
 target_link_libraries(main
     PRIVATE
