@@ -23,6 +23,9 @@ struct Declaration {
     Declaration operator=(Declaration &src) = delete;
 
     Declaration(Declaration &&src) noexcept {
+        std::free(this->const_list.p_start);
+        std::free(this->instr_list.p_start);
+
         this->instr_list = src.instr_list;
         this->const_list = src.const_list;
         this->arg_size = src.arg_size;
@@ -36,6 +39,9 @@ struct Declaration {
     };
 
     Declaration &operator=(Declaration &&src) noexcept {
+        std::free(this->const_list.p_start);
+        std::free(this->instr_list.p_start);
+
         this->const_list = src.const_list;
         this->instr_list = src.instr_list;
         this->arg_size = src.arg_size;

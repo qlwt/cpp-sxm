@@ -19,6 +19,8 @@ struct Unit {
     Unit operator=(Unit &src) = delete;
 
     Unit(Unit &&src) noexcept {
+        std::free(this->instr_list.p_start);
+
         this->arg_list = src.arg_list;
         this->instr_list = src.instr_list;
         this->state_list = src.state_list;
@@ -34,6 +36,8 @@ struct Unit {
     };
 
     Unit &operator=(Unit &&src) noexcept {
+        std::free(this->instr_list.p_start);
+
         this->state_list = src.state_list;
         this->arg_list = src.arg_list;
         this->instr_list = src.instr_list;
