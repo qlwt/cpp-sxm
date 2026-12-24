@@ -39,7 +39,7 @@ void cmd::bytecode(const char *src, sxm::HMap<sxm::NumValue> *varmap) {
             }
         }, result.error());
     } else {
-        std::printf("compiled successfully %llu instructions\n", result->instr_list.size());
+        std::printf("compiled successfully %zu instructions\n", result->instr_list.size());
 
         for (auto instr_now : result->instr_list) {
             switch (instr_now.kind) {
@@ -50,7 +50,7 @@ void cmd::bytecode(const char *src, sxm::HMap<sxm::NumValue> *varmap) {
             }
 
             case sxm::ceval::Instr_Kind::Call: {
-                std::printf("call %p %llu %s\n", (void *)instr_now.left.fn, instr_now.right.length, offset_parse(instr_now.output.offset).c_str());
+                std::printf("call %p %zu %s\n", (void *)instr_now.left.fn, instr_now.right.length, offset_parse(instr_now.output.offset).c_str());
 
                 break;
             }
